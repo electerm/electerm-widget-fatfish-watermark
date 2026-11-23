@@ -74,5 +74,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-Code written for this widget (`main.js`, `lib/`, `tools/`, `test/`,
+Code written for this widget (`tools/`, `test/`,
 `style.css`, `preview.html`) is MIT, see [LICENSE](LICENSE).

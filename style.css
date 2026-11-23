@@ -1,53 +1,18 @@
-/*
- * Fatfish terminal watermark — template filled in by main.js.
- *
- * Placeholders (filled in by lib/watermark.js, named FATFISH_*): the PNG data
- * URL, the opacity and the height percent. Do not spell a placeholder out in a
- * comment — the builder replaces every occurrence, and a 200KB data URL in a
- * comment would bloat the sheet.
- *
- * The ::before layer is electerm's own terminal-background layer (see
- * src/client/components/bg/css-overwrite.jsx). The built-in rule paints a white
- * "electerm" wordmark there, which disappears on light themes. The two rules
- * below replace it; which one matches is chosen by the "Artwork style" form.
- * buildCss() keeps only the selected rule, so the applied sheet carries one
- * image, never both.
- *
- *   original  the untouched MIT sprite (default). Deep blue hair, white
- *             headdress and apron: enough light-to-dark span to read on dark,
- *             light and coloured backgrounds. Capped at its own 340px height so
- *             a tall window never upscales the bitmap into a blur.
- *   color     the 8-colour pixel sprite. Same light-to-dark span, chunkier
- *             pixel-art look.
- *
- * `:root[data-terminal-background="default"]` is set by electerm itself, in the
- * same component that paints the layer: "default" is the built-in wordmark,
- * "custom" anything the user picked (their own image, text, tab index, or
- * none). So the widget never fights a user setting — and, being plain css, it
- * needs no script in the app document and no native api.
- */
-/* BEGIN ORIGINAL */
+/* Apply only to the built-in terminal background. */
 :root[data-terminal-background="default"] #container .session-batch-active .xterm-screen::before {
-  background-image: url("__FATFISH_ORIGINAL_IMAGE__") !important;
+  --fatfish-height: clamp(30%, calc(var(--widget-fatfish-watermark-size, 78) * 1%), 95%);
+  background-image: url("assets/source-front.png") !important;
   background-color: transparent !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
-  background-size: auto min(__FATFISH_SIZE__%, 340px) !important;
+  background-size: auto min(var(--fatfish-height), 340px) !important;
   -webkit-mask-image: none;
   mask-image: none;
-  opacity: __FATFISH_OPACITY__;
+  opacity: clamp(0.07, calc(var(--widget-fatfish-watermark-opacity, 20) * 0.014), 0.84);
+  opacity: clamp(0.07, round(nearest, calc(var(--widget-fatfish-watermark-opacity, 20) * 0.014), 0.01), 0.84);
 }
-/* END ORIGINAL */
 
-/* BEGIN COLOR */
-:root[data-terminal-background="default"] #container .session-batch-active .xterm-screen::before {
-  background-image: url("__FATFISH_COLOR_IMAGE__") !important;
-  background-color: transparent !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-  background-size: auto __FATFISH_SIZE__% !important;
-  -webkit-mask-image: none;
-  mask-image: none;
-  opacity: __FATFISH_OPACITY__;
+:root[data-terminal-background="default"][data-widget-fatfish-watermark~="style-color"] #container .session-batch-active .xterm-screen::before {
+  background-image: url("assets/fatfish-pixel-art.png") !important;
+  background-size: auto var(--fatfish-height) !important;
 }
-/* END COLOR */

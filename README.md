@@ -12,9 +12,9 @@ no-watermark baseline, across six terminal themes.
 | | |
 | --- | --- |
 | Shape | instance widget, one switch, two numeric knobs, two artwork styles |
-| Needs | electerm with **Settings → Widgets** |
+| Needs | An electerm build with client CSS asset support |
 | Art | `assets/source-front.png` (original, default) + `assets/fatfish-pixel-art.png` (pixel) |
-| Unit tests | `npm test` — 9 specs, no dependencies, no install |
+| Unit tests | `npm test` — no dependencies, no install |
 | Rebuild art | `npm run build` — no dependencies, no network |
 
 ## Install
@@ -67,9 +67,7 @@ upscales it into a blur.
 
 Both styles are full-colour, so neither uses a CSS mask: the sprite's ink spans
 white headdress and apron to near-black outline, and that light-to-dark range is
-what keeps it legible. Inlining the selected PNG only — never both — keeps the
-injected sheet at **12 KB** for the pixel style and **201 KB** for the original,
-instead of 213 KB in every window.
+what keeps it legible. The browser loads the selected PNG through the widget asset route.
 
 ## Why it works on every background colour
 
@@ -80,7 +78,7 @@ part of the sprite always contrasts. It stays at 28% opacity, behind the text,
 and the app's own `background-color: transparent !important` on that layer is
 preserved.
 
-Pick the pixel style if you want a chunkier, flatter look and a 12 KB sheet; the
+Pick the pixel style if you want a chunkier, flatter look; the
 original is the default because it is the actual illustration.
 
 ### It does not fight your own background setting
@@ -96,10 +94,7 @@ every window that loads while the widget runs, and removes it on **Stop**.
 
 ### What it needs from the host
 
-`main.js` is a plain node module that reads its own files and calls
-`require('@electerm/widget-api').css.apply(css)`. It does not `require`
-`electron`, so nothing here is desktop-only: the same folder works in
-electerm-web, where the app document belongs to a browser.
+The manifest declares the stylesheet, both images and the three styling options. Use an electerm build with configurable CSS and image assets.
 
 ## Artwork
 
@@ -116,9 +111,6 @@ upstream MIT licence.
 - **Stop removes it properly**: the stylesheet belongs to the running instance,
   so stopping it, deleting the widget or quitting the app cannot leave one
   behind.
-- One image per style, chosen before substitution: switching the form re-reads
-  one file and rebuilds the sheet, so a window never carries artwork it is not
-  showing.
 
 ## License
 

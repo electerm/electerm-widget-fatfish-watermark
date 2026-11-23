@@ -3,7 +3,6 @@
   "version": "1.4.1",
   "private": true,
   "description": "Replace electerm's default terminal watermark with the original 大肥鱼 (DeepSeek whale-girl) sprite, or its 8-colour pixel version.",
-  "main": "main.js",
   "license": "MIT",
   "author": "ZHAO Xudong",
   "homepage": "https://github.com/electerm/electerm-widget-fatfish-watermark",
@@ -86,6 +85,20 @@
           }
         }
       }
+    },
+    "assets": {
+      "css": [
+        "style.css"
+      ],
+      "settings": [
+        "style",
+        "opacity",
+        "size"
+      ],
+      "images": [
+        "assets/source-front.png",
+        "assets/fatfish-pixel-art.png"
+      ]
     }
   }
 }
