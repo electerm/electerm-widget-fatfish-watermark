@@ -33,9 +33,7 @@ Or use **Import folder** against a local clone.
 
 ## Use
 
-**Settings → Widgets → Fatfish Terminal Watermark** → **Start widget**. Leave
-*Apply on launch* on and electerm's auto-run list re-applies it at every start;
-**Stop** in *Running instances* takes it off.
+Electerm applies the style on install. Leave *Apply on launch* enabled to restore it on subsequent launches. To remove the style, press **Stop** in *Running instances*.
 
 | Option | Default | Meaning |
 | --- | --- | --- |

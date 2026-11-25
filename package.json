@@ -17,6 +17,7 @@
     "version": "1.4.1",
     "type": "instance",
     "singleInstance": true,
+    "autoRun": true,
     "persist": true,
     "configs": [
       {

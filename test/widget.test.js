@@ -27,6 +27,7 @@ test('the id is what the widget folder is called', () => {
 test('it is an auto-runnable instance widget with style and two knobs', () => {
   assert.strictEqual(pkg.electerm.type, 'instance')
   assert.strictEqual(pkg.electerm.singleInstance, true)
+  assert.strictEqual(pkg.electerm.autoRun, true)
   assert.strictEqual(pkg.electerm.persist, true)
   const configs = pkg.electerm.configs
   assert.deepStrictEqual(configs.map(c => c.name), ['style', 'opacity', 'size', 'autoRun'])

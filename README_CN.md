@@ -29,7 +29,7 @@ electerm/electerm-widget-fatfish-watermark
 
 ## 使用
 
-**设置 → Widgets → Fatfish Terminal Watermark → Start widget**。保持 *Apply on launch* 开启，electerm 的自动运行列表会在每次启动时重新应用；在 *Running instances* 里点 **Stop** 即可撤掉。
+安装后样式会自动生效。保持 *Apply on launch* 开启，每次启动 electerm 时都会重新应用。在 *Running instances* 中点 **Stop** 即可移除样式。
 
 | 配置项 | 默认 | 说明 |
 | --- | --- | --- |
