@@ -31,20 +31,20 @@
   .screen .muted { opacity: .62; }
   .screen .prompt { color: var(--accent); }
 
-  /* default: the untouched source sprite, exactly what the widget injects.
-     The cap at 340px is the sprite's own height, so a tall pane never
-     upscales the bitmap into a blur. */
   .screen::before {
     content: ''; position: absolute; inset: 0; pointer-events: none;
-    background-image: url("assets/source-front.png");
+    background-image: url("assets/fatfish-hacker.png");
     background-color: transparent;
-    background-size: auto min(78%, 340px);
+    background-size: auto 78%;
     background-position: center;
     background-repeat: no-repeat;
     -webkit-mask-image: none; mask-image: none;
     opacity: .28;
   }
-  /* second style: the same character as an 8-colour pixel grid */
+  .screen.original::before {
+    background-image: url("assets/source-front.png");
+    background-size: auto min(78%, 340px);
+  }
   .screen.color::before {
     background-image: url("assets/fatfish-pixel-art.png");
     background-color: transparent;
@@ -70,13 +70,10 @@
 </head>
 <body>
 <h1>Fatfish watermark</h1>
-<p class="intro">Two artwork styles, both drawn at the widget's default 20% opacity and 78%
-height. <b>Original PNG</b> is the default: the untouched MIT sprite, which already spans white
-headdress to near-black outline, so it stays readable on dark, light and coloured themes.
-<b>Colour pixel art</b> is the same character reduced to an 8-colour grid. Every tile is a mock
-terminal on a different theme.</p>
+<p class="intro">Compare the default twin-tail hacker, original sprite and pixel art across six terminal themes.</p>
 <div class="bar">
-  <button id="original" class="on">Original PNG</button>
+  <button id="hacker" class="on">Twin-tail hacker</button>
+  <button id="original">Original PNG</button>
   <button id="color">Colour pixel art</button>
   <button id="clean">No watermark</button>
 </div>
@@ -126,12 +123,13 @@ See <a href="NOTICE.md">NOTICE.md</a>.</footer>
   function setMode (mode) {
     buttons.forEach(b => b.classList.toggle('on', b.id === mode))
     document.querySelectorAll('.screen').forEach(s => {
+      s.classList.toggle('original', mode === 'original')
       s.classList.toggle('color', mode === 'color')
       s.classList.toggle('clean', mode === 'clean')
     })
   }
   buttons.forEach(b => b.addEventListener('click', () => setMode(b.id)))
-  if (['color', 'clean'].includes(location.hash.slice(1))) setMode(location.hash.slice(1))
+  if (['original', 'color', 'clean'].includes(location.hash.slice(1))) setMode(location.hash.slice(1))
 </script>
 </body>
 </html>

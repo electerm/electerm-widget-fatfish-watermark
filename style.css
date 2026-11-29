@@ -1,15 +1,20 @@
 /* Apply only to the built-in terminal background. */
 :root[data-terminal-background="default"] #container .session-batch-active .xterm-screen::before {
   --fatfish-height: clamp(30%, calc(var(--widget-fatfish-watermark-size, 78) * 1%), 95%);
-  background-image: url("assets/source-front.png") !important;
+  background-image: url("assets/fatfish-hacker.png") !important;
   background-color: transparent !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
-  background-size: auto min(var(--fatfish-height), 340px) !important;
+  background-size: auto var(--fatfish-height) !important;
   -webkit-mask-image: none;
   mask-image: none;
   opacity: clamp(0.07, calc(var(--widget-fatfish-watermark-opacity, 20) * 0.014), 0.84);
   opacity: clamp(0.07, round(nearest, calc(var(--widget-fatfish-watermark-opacity, 20) * 0.014), 0.01), 0.84);
+}
+
+:root[data-terminal-background="default"][data-widget-fatfish-watermark~="style-original"] #container .session-batch-active .xterm-screen::before {
+  background-image: url("assets/source-front.png") !important;
+  background-size: auto min(var(--fatfish-height), 340px) !important;
 }
 
 :root[data-terminal-background="default"][data-widget-fatfish-watermark~="style-color"] #container .session-batch-active .xterm-screen::before {

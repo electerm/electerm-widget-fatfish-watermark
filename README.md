@@ -3,17 +3,16 @@
 [中文](README_CN.md)
 
 Replaces electerm's built-in white `electerm` wordmark with a **大肥鱼 / DeepSeek
-whale-girl** watermark. Two artwork styles: the original MIT-licensed sprite
-(the default) and an 8-colour pixel-art version of it.
+whale-girl** watermark. The default twin-tail hacker wears a headset and a `>_` apron. The original sprite and its 8-colour pixel version are also available.
 
-Open [`preview.html`](preview.html) locally to compare both styles against a
+Open [`preview.html`](preview.html) locally to compare all three styles against a
 no-watermark baseline, across six terminal themes.
 
 | | |
 | --- | --- |
-| Shape | instance widget, one switch, two numeric knobs, two artwork styles |
+| Shape | instance widget, one switch, two numeric knobs, three artwork styles |
 | Needs | An electerm build with client CSS asset support |
-| Art | `assets/source-front.png` (original, default) + `assets/fatfish-pixel-art.png` (pixel) |
+| Art | `assets/fatfish-hacker.png` (default) + `assets/source-front.png` (original) + `assets/fatfish-pixel-art.png` (pixel) |
 | Unit tests | `npm test` — no dependencies, no install |
 | Rebuild art | `npm run build` — no dependencies, no network |
 
@@ -37,7 +36,7 @@ Electerm applies the style on install. Leave *Apply on launch* enabled to restor
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| Artwork style | Original PNG | The untouched source sprite, or its 8-colour pixel version (see below). |
+| Artwork style | Twin-tail hacker | Choose the hacker, original sprite or pixel art. |
 | Opacity (%) | 20 | Strength, clamped to 5–60; drawn at 1.4× the number so it reads as strongly as a mask did. |
 | Height (%) | 78 | Height relative to the terminal pane; width follows the artwork. |
 | Apply on launch | on | Puts the widget in electerm's auto-run list. |
@@ -57,27 +56,24 @@ solid 10px squares — crisp pixel art on a transparent background →
 
 Want a different pixel size? `npm run build -- --grid=64x85 --cell=8`.
 
-### Original PNG (default)
+### Original PNG
 
 `Original PNG` skips the reduction and paints `assets/source-front.png` itself
 (255 × 340), capped at its own 340px height so a tall terminal window never
 upscales it into a blur.
 
-Both styles are full-colour, so neither uses a CSS mask: the sprite's ink spans
+All three styles are full-colour, so neither uses a CSS mask: the sprite's ink spans
 white headdress and apron to near-black outline, and that light-to-dark range is
 what keeps it legible. The browser loads the selected PNG through the widget asset route.
 
 ## Why it works on every background colour
 
 The built-in watermark is a fixed near-white PNG, almost invisible on a light
-theme. Both styles fix that the same way: the illustration already contains
+theme. All three styles fix that the same way: the illustration already contains
 whites and near-blacks, so on a dark, light or coloured terminal background some
 part of the sprite always contrasts. It stays at 28% opacity, behind the text,
 and the app's own `background-color: transparent !important` on that layer is
 preserved.
-
-Pick the pixel style if you want a chunkier, flatter look; the
-original is the default because it is the actual illustration.
 
 ### It does not fight your own background setting
 
@@ -92,14 +88,13 @@ every window that loads while the widget runs, and removes it on **Stop**.
 
 ### What it needs from the host
 
-The manifest declares the stylesheet, both images and the three styling options. Use an electerm build with configurable CSS and image assets.
+The manifest declares the stylesheet, three images and the three styling options. Use an electerm build with configurable CSS and image assets.
 
 ## Artwork
 
 The chibi whale-girl is community fan art, **not** an official DeepSeek asset.
 Source, licence, modification notes and the required attribution are in
-[NOTICE.md](NOTICE.md). Code in this repository is MIT; the artwork keeps its
-upstream MIT licence.
+[NOTICE.md](NOTICE.md). Code in this repository is MIT; the default illustration adapts artwork by [YunYueSama](https://github.com/YunYueSama/codex-deepseek-pet).
 
 ## Notes
 
@@ -112,5 +107,4 @@ upstream MIT licence.
 
 ## License
 
-MIT for the code. See [NOTICE.md](NOTICE.md) for the artwork's upstream MIT
-licence and attribution.
+MIT for the code. See [NOTICE.md](NOTICE.md) for artwork licences and attribution.

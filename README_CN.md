@@ -2,15 +2,15 @@
 
 [English](README.md)
 
-把 electerm 自带的白色 `electerm` 字标换成**大肥鱼（DeepSeek 鲸鱼娘）**水印。两种风格：原始立绘（默认）和它的 8 色像素版。
+把 electerm 自带的白色 `electerm` 字标换成**大肥鱼（DeepSeek 鲸鱼娘）**水印。默认使用戴耳麦、围裙上印有 `>_` 的双马尾黑客版，也可选择原始立绘和 8 色像素版。
 
-直接用浏览器打开 [`preview.html`](preview.html)，可以在六种终端主题下对比两种风格和无水印基线。
+直接用浏览器打开 [`preview.html`](preview.html)，可以在六种终端主题下对比三种风格和无水印基线。
 
 | | |
 | --- | --- |
-| 形态 | instance widget，一个开关 + 两个数值调节项 + 两种风格 |
+| 形态 | instance widget，一个开关 + 两个数值调节项 + 三种风格 |
 | 需要 | 支持客户端 CSS 资源的 electerm 版本 |
-| 素材 | `assets/source-front.png`（原始立绘，默认）+ `assets/fatfish-pixel-art.png`（像素画） |
+| 素材 | `assets/fatfish-hacker.png`（默认）+ `assets/source-front.png`（原始立绘）+ `assets/fatfish-pixel-art.png`（像素画） |
 | 单测 | `npm test`，零依赖，不用安装 |
 | 重新生成 | `npm run build`，零依赖，不需要网络 |
 
@@ -33,7 +33,7 @@ electerm/electerm-widget-fatfish-watermark
 
 | 配置项 | 默认 | 说明 |
 | --- | --- | --- |
-| Artwork style | Original PNG | 原始立绘，或它的 8 色像素版。 |
+| Artwork style | 双马尾黑客 | 可切换双马尾黑客、原始立绘或像素画。 |
 | Opacity (%) | 20 | 浓度，限制在 5–60；实际按 1.4 倍绘制，观感与之前的蒙版方案一致。 |
 | Height (%) | 78 | 相对终端面板的高度，宽度按图片比例自动计算。 |
 | Apply on launch | 开 | 把插件放进 electerm 的自动运行列表。 |
@@ -46,17 +46,15 @@ electerm/electerm-widget-fatfish-watermark
 
 想换像素颗粒度：`npm run build -- --grid=64x85 --cell=8`。
 
-### 原始 PNG（默认）
+### 原始 PNG
 
 `Original PNG` 跳过像素化，直接画 `assets/source-front.png` 本身（255 × 340），高度上限就是它自己的 340px——终端窗口再高也不会把这张位图放大糊。
 
-两种风格都是彩色图，因此都不使用 CSS 蒙版：立绘本身从白色头饰／围裙一路到接近黑色的描边，这个明度跨度就是它在各种背景下都看得清的原因。浏览器通过插件资源路由加载所选 PNG。
+三种风格都是彩色图，因此都不使用 CSS 蒙版：立绘本身从白色头饰／围裙一路到接近黑色的描边，这个明度跨度就是它在各种背景下都看得清的原因。浏览器通过插件资源路由加载所选 PNG。
 
 ## 为什么能适配各种背景色
 
-默认字标是一张固定的近白色 PNG，浅色主题下几乎看不见。两种风格解决方式是同一个：立绘里本来就有白色和接近黑色的部分，所以深色、浅色、彩色终端背景下都至少有一部分能形成对比。透明度 28%，始终在文字后面，并保留应用自己给这一层设的 `background-color: transparent !important`。
-
-想要更块状、更扁平的外观，选像素版；默认选原始版，因为它就是那张画本身。
+默认字标是一张固定的近白色 PNG，浅色主题下几乎看不见。三种风格解决方式是同一个：立绘里本来就有白色和接近黑色的部分，所以深色、浅色、彩色终端背景下都至少有一部分能形成对比。透明度 28%，始终在文字后面，并保留应用自己给这一层设的 `background-color: transparent !important`。
 
 ### 不会覆盖你自己的背景设置
 
@@ -66,11 +64,11 @@ electerm/electerm-widget-fatfish-watermark
 
 ### 对宿主的要求
 
-清单声明样式表、两张图片和三个样式选项。请使用支持可配置 CSS 和图片资源的 electerm 版本。
+清单声明样式表、三张图片和三个样式选项。请使用支持可配置 CSS 和图片资源的 electerm 版本。
 
 ## 关于素材
 
-这只鲸鱼娘是社区二创形象，**不是** DeepSeek 官方素材。来源、许可、修改说明和需要保留的署名都在 [NOTICE.md](NOTICE.md)。本仓库代码为 MIT，素材沿用上游 MIT 许可。
+这只鲸鱼娘是社区二创形象，**不是** DeepSeek 官方素材。来源、许可、修改说明和需要保留的署名都在 [NOTICE.md](NOTICE.md)。本仓库代码为 MIT，双马尾版基于 [YunYueSama 的大肥鱼立绘](https://github.com/YunYueSama/codex-deepseek-pet) 加工。
 
 ## 其他说明
 
@@ -79,4 +77,4 @@ electerm/electerm-widget-fatfish-watermark
 
 ## 许可
 
-代码 MIT。素材的上游 MIT 许可与署名要求见 [NOTICE.md](NOTICE.md)。
+代码 MIT。各款素材的许可与署名要求见 [NOTICE.md](NOTICE.md)。

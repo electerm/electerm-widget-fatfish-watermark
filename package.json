@@ -1,8 +1,8 @@
 {
   "name": "fatfish-watermark",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "private": true,
-  "description": "Replace electerm's default terminal watermark with the original 大肥鱼 (DeepSeek whale-girl) sprite, or its 8-colour pixel version.",
+  "description": "A twin-tail hacker Fatfish watermark for electerm, with original and pixel artwork options.",
   "license": "MIT",
   "author": "ZHAO Xudong",
   "homepage": "https://github.com/electerm/electerm-widget-fatfish-watermark",
@@ -13,8 +13,8 @@
   "electerm": {
     "id": "fatfish-watermark",
     "name": "Fatfish Terminal Watermark",
-    "description": "Replace the default electerm watermark with the original 大肥鱼 / DeepSeek whale-girl sprite, or its 8-colour pixel version.",
-    "version": "1.4.1",
+    "description": "A twin-tail hacker Fatfish watermark for electerm, with original and pixel artwork options.",
+    "version": "1.5.0",
     "type": "instance",
     "singleInstance": true,
     "autoRun": true,
@@ -24,9 +24,13 @@
         "name": "style",
         "label": "Artwork style",
         "type": "select",
-        "default": "original",
-        "description": "Original PNG is the untouched MIT sprite (default); Colour pixel art is the same character reduced to an 8-colour pixel grid.",
+        "default": "hacker",
+        "description": "Choose the twin-tail hacker, original sprite or 8-colour pixel art.",
         "choices": [
+          {
+            "label": "Twin-tail hacker",
+            "value": "hacker"
+          },
           {
             "label": "Original PNG",
             "value": "original"
@@ -62,12 +66,13 @@
     "i18n": {
       "zh_cn": {
         "name": "大肥鱼终端水印",
-        "description": "把 electerm 默认终端水印替换为原版大肥鱼 / DeepSeek 鲸鱼少女形象，或它的 8 色像素版本。",
+        "description": "默认使用双马尾黑客大肥鱼终端水印，也可选择原版立绘或像素画。",
         "configs": {
           "style": {
             "label": "图案风格",
-            "description": "原版 PNG 是未经修改的 MIT 素材（默认）；彩色像素画是同一角色的 8 色像素版本。",
+            "description": "选择双马尾黑客、原版立绘或 8 色像素画。",
             "choices": {
+              "hacker": "双马尾黑客",
               "original": "原版 PNG",
               "color": "彩色像素画"
             }
@@ -97,6 +102,7 @@
         "size"
       ],
       "images": [
+        "assets/fatfish-hacker.png",
         "assets/source-front.png",
         "assets/fatfish-pixel-art.png"
       ]

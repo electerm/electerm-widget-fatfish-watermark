@@ -1,6 +1,13 @@
 # NOTICE — artwork provenance and attribution
 
-## Source of the artwork
+## Default twin-tail hacker artwork
+
+`assets/fatfish-hacker.png` is an AI-assisted modification of the whale portrait by
+[YunYueSama](https://github.com/YunYueSama/codex-deepseek-pet). The edit adds
+twin ponytails, a headset, a terminal prompt apron and a victory pose.
+The full upstream attribution licence is included in [assets/FATFISH-LICENSE.txt](assets/FATFISH-LICENSE.txt).
+
+## Original and pixel artwork
 
 | | |
 | --- | --- |
@@ -25,10 +32,7 @@ One file here is a **modified derivative** of the sprite, built by
   three depths, white headdress/apron, ink outline, skin, gold trim), on a
   transparent background. 510 × 680.
 
-`assets/source-front.png` is redistributed unmodified. Neither file is presented
-as the upstream author's work. The widget's default style paints
-`source-front.png` itself; the pixel version is an optional alternative, so a
-reader who wants the artwork exactly as the artist drew it always has it.
+`assets/source-front.png` is redistributed unmodified. Both are available in the artwork selector.
 
 ## Character and trademark credits
 
@@ -44,9 +48,7 @@ artists. Brand / character rights are separate from the MIT grant on the sprite
 files; anyone redistributing this artwork at scale or in a commercial product
 should make their own assessment of those rights.
 
-Several other community repositories carry the character under
-CC BY-NC-SA or custom attribution terms. Those assets were **deliberately not
-used here**; only the MIT-licensed sprite above is shipped.
+
 
 ## Upstream MIT licence (verbatim)
 
