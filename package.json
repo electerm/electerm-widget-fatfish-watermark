@@ -1,8 +1,8 @@
 {
   "name": "fatfish-watermark",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
-  "description": "A twin-tail hacker Fatfish watermark for electerm, with original and pixel artwork options.",
+  "description": "A twin-tail hacker Fatfish watermark for electerm, with tiger hat, original and pixel artwork options.",
   "license": "MIT",
   "author": "ZHAO Xudong",
   "homepage": "https://github.com/electerm/electerm-widget-fatfish-watermark",
@@ -13,8 +13,8 @@
   "electerm": {
     "id": "fatfish-watermark",
     "name": "Fatfish Terminal Watermark",
-    "description": "A twin-tail hacker Fatfish watermark for electerm, with original and pixel artwork options.",
-    "version": "1.5.0",
+    "description": "A twin-tail hacker Fatfish watermark for electerm, with tiger hat, original and pixel artwork options.",
+    "version": "1.6.0",
     "type": "instance",
     "singleInstance": true,
     "autoRun": true,
@@ -25,11 +25,15 @@
         "label": "Artwork style",
         "type": "select",
         "default": "hacker",
-        "description": "Choose the twin-tail hacker, original sprite or 8-colour pixel art.",
+        "description": "Choose the twin-tail hacker, tiger hat, original sprite or 8-colour pixel art.",
         "choices": [
           {
             "label": "Twin-tail hacker",
             "value": "hacker"
+          },
+          {
+            "label": "Tiger hat",
+            "value": "tiger"
           },
           {
             "label": "Original PNG",
@@ -66,15 +70,16 @@
     "i18n": {
       "zh_cn": {
         "name": "大肥鱼终端水印",
-        "description": "默认使用双马尾黑客大肥鱼终端水印，也可选择原版立绘或像素画。",
+        "description": "默认使用双马尾黑客大肥鱼终端水印，也可选择虎头帽、原版立绘或像素画。",
         "configs": {
           "style": {
             "label": "图案风格",
-            "description": "选择双马尾黑客、原版立绘或 8 色像素画。",
+            "description": "选择双马尾黑客、虎头帽、原版立绘或 8 色像素画。",
             "choices": {
               "hacker": "双马尾黑客",
               "original": "原版 PNG",
-              "color": "彩色像素画"
+              "color": "彩色像素画",
+              "tiger": "虎头帽"
             }
           },
           "opacity": {
@@ -103,6 +108,7 @@
       ],
       "images": [
         "assets/fatfish-hacker.png",
+        "assets/fatfish-tiger.png",
         "assets/source-front.png",
         "assets/fatfish-pixel-art.png"
       ]

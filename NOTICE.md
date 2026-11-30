@@ -5,6 +5,7 @@
 `assets/fatfish-hacker.png` is an AI-assisted modification of the whale portrait by
 [YunYueSama](https://github.com/YunYueSama/codex-deepseek-pet). The edit adds
 twin ponytails, a headset, a terminal prompt apron and a victory pose.
+The tiger-hat variant (`assets/fatfish-tiger.png`) adds an embroidered Chinese tiger hat to this design.
 The full upstream attribution licence is included in [assets/FATFISH-LICENSE.txt](assets/FATFISH-LICENSE.txt).
 
 ## Original and pixel artwork

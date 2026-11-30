@@ -3,16 +3,16 @@
 [中文](README_CN.md)
 
 Replaces electerm's built-in white `electerm` wordmark with a **大肥鱼 / DeepSeek
-whale-girl** watermark. The default twin-tail hacker wears a headset and a `>_` apron. The original sprite and its 8-colour pixel version are also available.
+whale-girl** watermark. The default twin-tail hacker wears a headset and a `>_` apron. A tiger-hat variant, the original sprite and its 8-colour pixel version are also available.
 
-Open [`preview.html`](preview.html) locally to compare all three styles against a
+Open [`preview.html`](preview.html) locally to compare all four styles against a
 no-watermark baseline, across six terminal themes.
 
 | | |
 | --- | --- |
-| Shape | instance widget, one switch, two numeric knobs, three artwork styles |
+| Shape | instance widget, one switch, two numeric knobs, four artwork styles |
 | Needs | An electerm build with client CSS asset support |
-| Art | `assets/fatfish-hacker.png` (default) + `assets/source-front.png` (original) + `assets/fatfish-pixel-art.png` (pixel) |
+| Art | `assets/fatfish-hacker.png` (default) + `assets/fatfish-tiger.png` (tiger hat) + `assets/source-front.png` (original) + `assets/fatfish-pixel-art.png` (pixel) |
 | Unit tests | `npm test` — no dependencies, no install |
 | Rebuild art | `npm run build` — no dependencies, no network |
 
@@ -36,7 +36,7 @@ Electerm applies the style on install. Leave *Apply on launch* enabled to restor
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| Artwork style | Twin-tail hacker | Choose the hacker, original sprite or pixel art. |
+| Artwork style | Twin-tail hacker | Choose the hacker, tiger hat, original sprite or pixel art. |
 | Opacity (%) | 20 | Strength, clamped to 5–60; drawn at 1.4× the number so it reads as strongly as a mask did. |
 | Height (%) | 78 | Height relative to the terminal pane; width follows the artwork. |
 | Apply on launch | on | Puts the widget in electerm's auto-run list. |
@@ -62,14 +62,14 @@ Want a different pixel size? `npm run build -- --grid=64x85 --cell=8`.
 (255 × 340), capped at its own 340px height so a tall terminal window never
 upscales it into a blur.
 
-All three styles are full-colour, so neither uses a CSS mask: the sprite's ink spans
+All four styles are full-colour, and use no a CSS mask: the sprite's ink spans
 white headdress and apron to near-black outline, and that light-to-dark range is
 what keeps it legible. The browser loads the selected PNG through the widget asset route.
 
 ## Why it works on every background colour
 
 The built-in watermark is a fixed near-white PNG, almost invisible on a light
-theme. All three styles fix that the same way: the illustration already contains
+theme. All four styles fix that the same way: the illustration already contains
 whites and near-blacks, so on a dark, light or coloured terminal background some
 part of the sprite always contrasts. It stays at 28% opacity, behind the text,
 and the app's own `background-color: transparent !important` on that layer is
@@ -88,7 +88,7 @@ every window that loads while the widget runs, and removes it on **Stop**.
 
 ### What it needs from the host
 
-The manifest declares the stylesheet, three images and the three styling options. Use an electerm build with configurable CSS and image assets.
+The manifest declares the stylesheet, four images and the three styling options. Use an electerm build with configurable CSS and image assets.
 
 ## Artwork
 

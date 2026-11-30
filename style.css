@@ -12,6 +12,10 @@
   opacity: clamp(0.07, round(nearest, calc(var(--widget-fatfish-watermark-opacity, 20) * 0.014), 0.01), 0.84);
 }
 
+:root[data-terminal-background="default"][data-widget-fatfish-watermark~="style-tiger"] #container .session-batch-active .xterm-screen::before {
+  background-image: url("assets/fatfish-tiger.png") !important;
+}
+
 :root[data-terminal-background="default"][data-widget-fatfish-watermark~="style-original"] #container .session-batch-active .xterm-screen::before {
   background-image: url("assets/source-front.png") !important;
   background-size: auto min(var(--fatfish-height), 340px) !important;

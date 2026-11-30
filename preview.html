@@ -41,6 +41,7 @@
     -webkit-mask-image: none; mask-image: none;
     opacity: .28;
   }
+  .screen.tiger::before { background-image: url("assets/fatfish-tiger.png"); }
   .screen.original::before {
     background-image: url("assets/source-front.png");
     background-size: auto min(78%, 340px);
@@ -70,9 +71,10 @@
 </head>
 <body>
 <h1>Fatfish watermark</h1>
-<p class="intro">Compare the default twin-tail hacker, original sprite and pixel art across six terminal themes.</p>
+<p class="intro">Compare the default twin-tail hacker, tiger hat, original sprite and pixel art across six terminal themes.</p>
 <div class="bar">
   <button id="hacker" class="on">Twin-tail hacker</button>
+  <button id="tiger">Tiger hat</button>
   <button id="original">Original PNG</button>
   <button id="color">Colour pixel art</button>
   <button id="clean">No watermark</button>
@@ -123,13 +125,14 @@ See <a href="NOTICE.md">NOTICE.md</a>.</footer>
   function setMode (mode) {
     buttons.forEach(b => b.classList.toggle('on', b.id === mode))
     document.querySelectorAll('.screen').forEach(s => {
+      s.classList.toggle('tiger', mode === 'tiger')
       s.classList.toggle('original', mode === 'original')
       s.classList.toggle('color', mode === 'color')
       s.classList.toggle('clean', mode === 'clean')
     })
   }
   buttons.forEach(b => b.addEventListener('click', () => setMode(b.id)))
-  if (['original', 'color', 'clean'].includes(location.hash.slice(1))) setMode(location.hash.slice(1))
+  if (['tiger', 'original', 'color', 'clean'].includes(location.hash.slice(1))) setMode(location.hash.slice(1))
 </script>
 </body>
 </html>

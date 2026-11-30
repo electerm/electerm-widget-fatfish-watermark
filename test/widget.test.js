@@ -32,8 +32,8 @@ test('it is an auto-runnable instance widget with style and two knobs', () => {
   const configs = pkg.electerm.configs
   assert.deepStrictEqual(configs.map(c => c.name), ['style', 'opacity', 'size', 'autoRun'])
   assert.deepStrictEqual(configs.map(c => c.type), ['select', 'number', 'number', 'boolean'])
-  assert.deepStrictEqual(configs[0].choices.map(c => c.value), ['hacker', 'original', 'color'])
-  assert.deepStrictEqual(configs[0].choices.map(c => c.label), ['Twin-tail hacker', 'Original PNG', 'Colour pixel art'])
+  assert.deepStrictEqual(configs[0].choices.map(c => c.value), ['hacker', 'tiger', 'original', 'color'])
+  assert.deepStrictEqual(configs[0].choices.map(c => c.label), ['Twin-tail hacker', 'Tiger hat', 'Original PNG', 'Colour pixel art'])
   assert.strictEqual(configs[0].default, 'hacker')
   assert.strictEqual(configs[1].default, 20)
   assert.strictEqual(configs[2].default, 78)
