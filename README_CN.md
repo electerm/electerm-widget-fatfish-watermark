@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-把 electerm 自带的白色 `electerm` 字标换成**大肥鱼（DeepSeek 鲸鱼娘）**水印。默认使用戴耳麦、围裙上印有 `>_` 的双马尾黑客版，也可选择虎头帽、原始立绘和 8 色像素版。
+把 electerm 自带的白色 `electerm` 字标换成**大肥鱼（DeepSeek 鲸鱼娘）**水印。默认使用原版长发的虎头帽款，也可选择双马尾黑客、原始立绘和 8 色像素版。
 
 直接用浏览器打开 [`preview.html`](preview.html)，可以在六种终端主题下对比四种风格和无水印基线。
 
@@ -10,7 +10,7 @@
 | --- | --- |
 | 形态 | instance widget，一个开关 + 两个数值调节项 + 四种风格 |
 | 需要 | 支持客户端 CSS 资源的 electerm 版本 |
-| 素材 | `assets/fatfish-hacker.png`（默认）+ `assets/fatfish-tiger.png`（虎头帽）+ `assets/source-front.png`（原始立绘）+ `assets/fatfish-pixel-art.png`（像素画） |
+| 素材 | `assets/fatfish-tiger.png`（默认）+ `assets/fatfish-hacker.png`（双马尾黑客）+ `assets/source-front.png`（原始立绘）+ `assets/fatfish-pixel-art.png`（像素画） |
 | 单测 | `npm test`，零依赖，不用安装 |
 | 重新生成 | `npm run build`，零依赖，不需要网络 |
 
@@ -33,7 +33,7 @@ electerm/electerm-widget-fatfish-watermark
 
 | 配置项 | 默认 | 说明 |
 | --- | --- | --- |
-| Artwork style | 双马尾黑客 | 可切换双马尾黑客、虎头帽、原始立绘或像素画。 |
+| Artwork style | 虎头帽 | 可切换双马尾黑客、虎头帽、原始立绘或像素画。 |
 | Opacity (%) | 20 | 浓度，限制在 5–60；实际按 1.4 倍绘制，观感与之前的蒙版方案一致。 |
 | Height (%) | 78 | 相对终端面板的高度，宽度按图片比例自动计算。 |
 | Apply on launch | 开 | 把插件放进 electerm 的自动运行列表。 |

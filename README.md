@@ -3,7 +3,7 @@
 [中文](README_CN.md)
 
 Replaces electerm's built-in white `electerm` wordmark with a **大肥鱼 / DeepSeek
-whale-girl** watermark. The default twin-tail hacker wears a headset and a `>_` apron. A tiger-hat variant, the original sprite and its 8-colour pixel version are also available.
+whale-girl** watermark. The default Fatfish wears an embroidered tiger hat over loose blue hair, a headset and a `>_` apron. The twin-tail hacker, the original sprite and its 8-colour pixel version are also available.
 
 Open [`preview.html`](preview.html) locally to compare all four styles against a
 no-watermark baseline, across six terminal themes.
@@ -12,7 +12,7 @@ no-watermark baseline, across six terminal themes.
 | --- | --- |
 | Shape | instance widget, one switch, two numeric knobs, four artwork styles |
 | Needs | An electerm build with client CSS asset support |
-| Art | `assets/fatfish-hacker.png` (default) + `assets/fatfish-tiger.png` (tiger hat) + `assets/source-front.png` (original) + `assets/fatfish-pixel-art.png` (pixel) |
+| Art | `assets/fatfish-tiger.png` (default) + `assets/fatfish-hacker.png` (twin-tail hacker) + `assets/source-front.png` (original) + `assets/fatfish-pixel-art.png` (pixel) |
 | Unit tests | `npm test` — no dependencies, no install |
 | Rebuild art | `npm run build` — no dependencies, no network |
 
@@ -36,7 +36,7 @@ Electerm applies the style on install. Leave *Apply on launch* enabled to restor
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| Artwork style | Twin-tail hacker | Choose the hacker, tiger hat, original sprite or pixel art. |
+| Artwork style | Tiger hat | Choose the hacker, tiger hat, original sprite or pixel art. |
 | Opacity (%) | 20 | Strength, clamped to 5–60; drawn at 1.4× the number so it reads as strongly as a mask did. |
 | Height (%) | 78 | Height relative to the terminal pane; width follows the artwork. |
 | Apply on launch | on | Puts the widget in electerm's auto-run list. |

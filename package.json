@@ -1,8 +1,8 @@
 {
   "name": "fatfish-watermark",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
-  "description": "A twin-tail hacker Fatfish watermark for electerm, with tiger hat, original and pixel artwork options.",
+  "description": "A tiger-hat Fatfish watermark for electerm, with twin-tail hacker, original and pixel artwork options.",
   "license": "MIT",
   "author": "ZHAO Xudong",
   "homepage": "https://github.com/electerm/electerm-widget-fatfish-watermark",
@@ -13,8 +13,8 @@
   "electerm": {
     "id": "fatfish-watermark",
     "name": "Fatfish Terminal Watermark",
-    "description": "A twin-tail hacker Fatfish watermark for electerm, with tiger hat, original and pixel artwork options.",
-    "version": "1.6.0",
+    "description": "A tiger-hat Fatfish watermark for electerm, with twin-tail hacker, original and pixel artwork options.",
+    "version": "1.7.0",
     "type": "instance",
     "singleInstance": true,
     "autoRun": true,
@@ -24,16 +24,16 @@
         "name": "style",
         "label": "Artwork style",
         "type": "select",
-        "default": "hacker",
+        "default": "tiger",
         "description": "Choose the twin-tail hacker, tiger hat, original sprite or 8-colour pixel art.",
         "choices": [
           {
-            "label": "Twin-tail hacker",
-            "value": "hacker"
-          },
-          {
             "label": "Tiger hat",
             "value": "tiger"
+          },
+          {
+            "label": "Twin-tail hacker",
+            "value": "hacker"
           },
           {
             "label": "Original PNG",
@@ -70,7 +70,7 @@
     "i18n": {
       "zh_cn": {
         "name": "大肥鱼终端水印",
-        "description": "默认使用双马尾黑客大肥鱼终端水印，也可选择虎头帽、原版立绘或像素画。",
+        "description": "默认使用原版长发的虎头帽大肥鱼终端水印，也可选择双马尾黑客、原版立绘或像素画。",
         "configs": {
           "style": {
             "label": "图案风格",
@@ -107,8 +107,8 @@
         "size"
       ],
       "images": [
-        "assets/fatfish-hacker.png",
         "assets/fatfish-tiger.png",
+        "assets/fatfish-hacker.png",
         "assets/source-front.png",
         "assets/fatfish-pixel-art.png"
       ]
