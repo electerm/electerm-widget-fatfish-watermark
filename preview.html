@@ -35,25 +35,19 @@
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background-image: url("assets/fatfish-tiger.png");
     background-color: transparent;
-    background-size: auto 78%;
+    background-size: auto min(78%, var(--native-height, 200px));
     background-position: center;
     background-repeat: no-repeat;
     -webkit-mask-image: none; mask-image: none;
     opacity: .28;
   }
-  .screen.hacker::before { background-image: url("assets/fatfish-hacker.png"); }
   .screen.original::before {
     background-image: url("assets/source-front.png");
-    background-size: auto min(78%, 340px);
+    --native-height: 266px;
   }
   .screen.color::before {
     background-image: url("assets/fatfish-pixel-art.png");
-    background-color: transparent;
-    background-size: auto 78%;
-    background-position: center;
-    background-repeat: no-repeat;
-    -webkit-mask-image: none; mask-image: none;
-    opacity: .28;
+    --native-height: 268px;
   }
   .screen.clean::before { display: none; }
   .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 2px;
@@ -71,10 +65,9 @@
 </head>
 <body>
 <h1>Fatfish watermark</h1>
-<p class="intro">Compare the default tiger hat, twin-tail hacker, original sprite and pixel art across six terminal themes.</p>
+<p class="intro">Compare the default tiger hat, original sprite and pixel art across six terminal themes.</p>
 <div class="bar">
   <button id="tiger" class="on">Tiger hat</button>
-  <button id="hacker">Twin-tail hacker</button>
   <button id="original">Original PNG</button>
   <button id="color">Colour pixel art</button>
   <button id="clean">No watermark</button>
@@ -83,12 +76,12 @@
 <div class="steps">
   <img src="assets/source-front.png" alt="MIT-licensed 大肥鱼 chibi sprite">
   <img src="assets/fatfish-pixel-art.png" alt="8-colour pixel-art version">
-  <p><b>Source.</b> The MIT-licensed chibi sprite is shipped untouched as
-  <code>assets/source-front.png</code> (255 × 340).<br>
-  <b>Pixel version.</b> <code>npm run build</code> reduces it to a 51 × 68 grid of flat 10px
+  <p><b>Source.</b> The MIT-licensed chibi sprite is shipped as
+  <code>assets/source-front.png</code> (200 × 266).<br>
+  <b>Pixel version.</b> <code>npm run build</code> reduces it to a 50 × 67 grid of flat 4px
   blocks quantised to eight colours — deep blue hair, bright blue tips, white headdress and
   apron, ink outlines, skin, gold trim — and writes <code>assets/fatfish-pixel-art.png</code>
-  (510 × 680).<br>
+  (200 × 268).<br>
   <b>Artwork.</b> The stylesheet references the selected PNG through the widget asset route.</p>
 </div>
 <footer>Artwork: MIT-licensed 「大肥鱼 / 鲸鱼娘」 chibi sprite by
@@ -125,14 +118,13 @@ See <a href="NOTICE.md">NOTICE.md</a>.</footer>
   function setMode (mode) {
     buttons.forEach(b => b.classList.toggle('on', b.id === mode))
     document.querySelectorAll('.screen').forEach(s => {
-      s.classList.toggle('hacker', mode === 'hacker')
       s.classList.toggle('original', mode === 'original')
       s.classList.toggle('color', mode === 'color')
       s.classList.toggle('clean', mode === 'clean')
     })
   }
   buttons.forEach(b => b.addEventListener('click', () => setMode(b.id)))
-  if (['hacker', 'original', 'color', 'clean'].includes(location.hash.slice(1))) setMode(location.hash.slice(1))
+  if (['original', 'color', 'clean'].includes(location.hash.slice(1))) setMode(location.hash.slice(1))
 </script>
 </body>
 </html>

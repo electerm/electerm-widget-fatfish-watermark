@@ -2,13 +2,13 @@
 /**
  * Pixel-art pipeline for the fatfish terminal watermark.
  *
- * `assets/source-front.png` is reduced to a 51 x 68 grid of flat colour blocks
- * (10px each), each snapped to one of eight colours, and written to
+ * `assets/source-front.png` is reduced to a 50 x 67 grid of flat colour blocks
+ * (4px each), each snapped to one of eight colours, and written to
  * `assets/fatfish-pixel-art.png`. The widget can show that sprite directly, or
- * show the untouched source PNG; this script only builds the pixel version.
+ * show the source PNG; this script only builds the pixel version.
  *
  * No dependencies: PNG decode/encode is node:zlib, everything else is plain
- * arithmetic. Run `npm run build` to reproduce. `--grid=51x68` and `--cell=10`
+ * arithmetic. Run `npm run build` to reproduce. `--grid=50x67` and `--cell=4`
  * change the pixel size.
  */
 
@@ -260,7 +260,7 @@ function paintColor (grid, cell) {
 // ---------------------------------------------------------------- CLI
 
 function parseArgs (argv) {
-  const opt = { gw: 51, gh: 68, cell: 10 }
+  const opt = {}
   for (const arg of argv) {
     const grid = /^--grid=(\d+)x(\d+)$/.exec(arg)
     if (grid) {
@@ -274,7 +274,7 @@ function parseArgs (argv) {
 }
 
 function build (opts = {}) {
-  const { gw = 51, gh = 68, cell = 10 } = opts
+  const { gw = 50, gh = 67, cell = 4 } = opts
   const src = readPng(SOURCE)
   const grid = pixelate(src, gw, gh)
   const art = paintColor(grid, cell)
