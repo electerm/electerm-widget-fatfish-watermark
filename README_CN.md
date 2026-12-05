@@ -1,6 +1,6 @@
 # 大肥鱼终端背景水印
 
-[English](README.md)
+[English](README.md) · [Electerm 文档](https://docs.electerm.org)
 
 把 electerm 自带的白色 `electerm` 字标换成**大肥鱼（DeepSeek 鲸鱼娘）**水印。默认使用原版长发的虎头帽款，也可选择原始立绘和 8 色像素版。
 

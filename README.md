@@ -1,6 +1,6 @@
 # Fatfish Terminal Watermark
 
-[中文](README_CN.md)
+[中文](README_CN.md) · [Electerm documentation](https://docs.electerm.org)
 
 Replaces electerm's built-in white `electerm` wordmark with a **大肥鱼 / DeepSeek
 whale-girl** watermark. The default Fatfish wears an embroidered tiger hat over loose blue hair, a headset and a `>_` apron. The original sprite and its 8-colour pixel version are also available.
